@@ -40,7 +40,7 @@ html.dark {
   /* 与 eooce/Nav-Item 页脚字体一致：桌面 14px，移动端 0.7rem */
   font-size: 14px;
   /* 桌面风格一/二：黑色；桌面风格三在下方 media 中覆盖为白色 */
-  color: #111827;
+  color: var(--footer-text, #111827);
 }
 
 /* 仅继承字号，不锁死 color，避免盖掉 hover:text-primary-500 */
@@ -51,7 +51,7 @@ html.dark {
 }
 
 #app-scroll > .main-content > footer .text-gray-300 {
-  color: rgba(17, 24, 39, 0.35);
+  color: var(--footer-sep, rgba(17, 24, 39, 0.35));
 }
 
 @media (max-width: 768px) {
@@ -1038,7 +1038,14 @@ html.dark .site-card.style-3:not(.frosted-glass-effect) .site-title {
     --search-engine-text-color: var(--mobile-card-title-color, rgba(255, 255, 255, 0.92));
   }
 }
-
+html.dark body:not(.desktop-page-style3) {
+  --search-engine-text-color: rgba(255, 255, 255, 0.85);
+}
+@media (max-width: 767px) {
+  html.dark body:not(.mobile-page-style3) {
+    --search-engine-text-color: rgba(255, 255, 255, 0.85);
+  }
+}
 .search-engine-option {
   position: relative !important;
   display: inline-flex !important;
@@ -1068,7 +1075,7 @@ html.dark .site-card.style-3:not(.frosted-glass-effect) .site-title {
   bottom: 0;
   width: 0;
   height: 2px;
-  background: #399dff;
+  background: var(--search-accent);
   border-radius: 1px;
   transform: translateX(-50%);
   transition: width 0.25s ease;
@@ -1085,7 +1092,7 @@ body .search-engine-option:hover {
 }
 
 body .search-engine-option.active {
-  color: #399dff !important;
+  color: var(--search-accent) !important;
   background: transparent !important;
   background-color: transparent !important;
   border: none !important;
@@ -1096,12 +1103,12 @@ body .search-engine-option.active {
 
 .search-engine-option:hover::after {
   width: 45%;
-  background: rgba(57, 157, 255, 0.65);
+  background: var(--search-accent-soft);
 }
 
 .search-engine-option.active::after {
   width: 60%;
-  background: #399dff;
+  background: var(--search-accent);
 }
 
 .search-engine-wrapper {
