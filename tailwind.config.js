@@ -25,7 +25,7 @@ export default {
           800: '#204b38', 900: '#1b3e30', 950: '#0e221b',
         },
       },
-      fontFamily: { sans: ['Noto Sans SC', 'sans-serif'] },
+      fontFamily: { sans: ['PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'sans-serif'] },
     }
   },
   plugins: []
