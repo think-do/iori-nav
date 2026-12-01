@@ -2042,3 +2042,65 @@ html:not(.dark) .dropdown-item.active {
     margin-bottom: 0;
   }
 }
+/* ===== 深色壁纸 / 风格三：按背景明暗上色（必须放文件最末尾） ===== */
+:root {
+  --nav-search-text: #374151;
+  --nav-footer-text: #374151;
+  --nav-footer-sep: rgba(17, 24, 39, 0.35);
+}
+html.dark {
+  --nav-search-text: rgba(255, 255, 255, 0.85);
+  --nav-footer-text: rgba(255, 255, 255, 0.85);
+  --nav-footer-sep: rgba(255, 255, 255, 0.35);
+}
+/* 风格三默认深色壁纸 */
+body.desktop-page-style3,
+body.mobile-page-style3 {
+  --nav-search-text: rgba(255, 255, 255, 0.92);
+  --nav-footer-text: #ffffff;
+  --nav-footer-sep: rgba(255, 255, 255, 0.35);
+}
+/* 自定义深色壁纸（覆盖风格一/二的浅色值） */
+body.wallpaper-dark {
+  --nav-search-text: rgba(255, 255, 255, 0.92);
+  --nav-footer-text: rgba(255, 255, 255, 0.92);
+  --nav-footer-sep: rgba(255, 255, 255, 0.4);
+}
+
+/* 四个搜索按钮：默认态和选中态 */
+#app-scroll .search-engine-option,
+#app-scroll .search-engine-option:hover {
+  color: var(--nav-search-text) !important;
+}
+#app-scroll .search-engine-option.active,
+#app-scroll .search-engine-option.active:hover {
+  color: var(--search-accent) !important;
+}
+#app-scroll .search-engine-option::after,
+#app-scroll .search-engine-option.active::after {
+  background: var(--search-accent) !important;
+}
+#app-scroll .search-engine-option:hover::after {
+  background: var(--search-accent-soft) !important;
+}
+
+/* 页脚：文字、GitHub 图标、© 2026、分隔符 */
+#app-scroll > .main-content > footer,
+#app-scroll > .main-content > footer a,
+#app-scroll > .main-content > footer a svg,
+#app-scroll > .main-content > footer p,
+#app-scroll > .main-content > footer span {
+  color: var(--nav-footer-text) !important;
+}
+#app-scroll > .main-content > footer .text-gray-300 {
+  color: var(--nav-footer-sep) !important;
+}
+
+/* 深色壁纸下的标题 / 副标题 / 一言 / 统计 */
+body.wallpaper-dark .home-title-block h1,
+body.wallpaper-dark .home-title-block p,
+body.wallpaper-dark #hitokoto a,
+body.wallpaper-dark h2[data-role="list-heading"] {
+  color: rgba(255, 255, 255, 0.92) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
